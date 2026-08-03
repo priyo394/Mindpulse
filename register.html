@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - MindPulse</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side: Banner -->
+        <div class="auth-banner">
+            <div class="banner-content">
+                <h2>Welcome to MindPulse</h2>
+                <p>Start your mental wellness journey today. Track your mood, sleep, and stress levels effortlessly.</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="auth-form-section">
+            <div class="form-container">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join us to maintain a healthy mind.</p>
+
+                <form id="register-form">
+                    <div class="input-group">
+                        <label for="reg-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="reg-name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="reg-email" placeholder="hello@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="reg-password" placeholder="Create a strong password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Register Now</button>
+                </form>
+
+                <p class="switch-auth">Already have an account? <a href="login.html">Log In</a></p>
+            </div>
+        </div>
+    </div>
+    <!-- Firebase & Auth Logic -->
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>
+</body>
+</html>

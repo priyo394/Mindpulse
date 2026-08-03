@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal - MindPulse</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    body { margin:0; font-family:Poppins, sans-serif; background:#f8fafc; color:#0f172a; }
+    .page { max-width: 780px; margin: 40px auto; padding:24px; background:white; border-radius:20px; box-shadow: 0 16px 40px rgba(15,23,42,.08); }
+    .grid { display:grid; gap:12px; }
+    input, textarea, button { width:100%; padding:12px; border-radius:10px; border:1px solid #cbd5e1; font: inherit; }
+    button { background:#10b981; color:white; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h2>Write Journal Entry</h2>
+    <form id="journal-form" class="grid">
+      <input id="title" placeholder="Entry title" required />
+      <textarea id="content" rows="8" placeholder="What happened today? What do you want to remember?" required></textarea>
+      <button type="submit">Save Entry</button>
+    </form>
+  </div>
+
+  <script type="module">
+    import { auth, db } from './js/firebase-config.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+    import { addDoc, collection } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+    let user = null;
+    onAuthStateChanged(auth, (currentUser) => {
+      if (!currentUser) window.location.href = 'login.html';
+      else user = currentUser;
+    });
+
+    document.getElementById('journal-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!user) return;
+      await addDoc(collection(db, 'journals'), {
+        userId: user.uid,
+        title: document.getElementById('title').value,
+        content: document.getElementById('content').value,
+        createdAt: new Date()
+      });
+      alert('Journal saved successfully!');
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

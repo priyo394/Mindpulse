@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports - MindPulse</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    body { margin:0; font-family:Poppins, sans-serif; background:#f8fafc; color:#0f172a; }
+    .page { max-width: 900px; margin: 40px auto; padding:24px; background:white; border-radius:20px; box-shadow:0 16px 40px rgba(15,23,42,.08); }
+    .card { padding:16px; border-radius:12px; background:#f8fafc; margin-bottom:12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h2>Analytics & Reports</h2>
+    <div class="card" id="report-card">Loading your wellness trends...</div>
+  </div>
+
+  <script type="module">
+    import { auth, db } from './js/firebase-config.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+    import { collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = 'login.html'; return; }
+      const snapshot = await getDocs(collection(db, 'checkins'));
+      const items = snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() })).filter((item) => item.userId === user.uid);
+      const total = items.length;
+      const avgStress = total ? (items.reduce((sum, item) => sum + Number(item.stress || 0), 0) / total).toFixed(1) : '0';
+      const avgSleep = total ? (items.reduce((sum, item) => sum + Number(item.sleepHours || 0), 0) / total).toFixed(1) : '0';
+      document.getElementById('report-card').innerHTML = `<p><strong>Check-ins:</strong> ${total}</p><p><strong>Average stress:</strong> ${avgStress}/10</p><p><strong>Average sleep:</strong> ${avgSleep} hours</p>`;
+    });
+  </script>
+</body>
+</html>

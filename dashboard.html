@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - MindPulse</title>
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Link -->
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar Navigation -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+
+                <h2><i class="fa-solid fa-brain"></i> MindPulse</h2>
+
+                <p class="sidebar-subtitle">Smart Mental Wellness</p>
+
+            </div>
+
+           
+
+            <ul class="sidebar-menu">
+
+                <li class="active"><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+
+                <li><a href="checkin.html"><i class="fa-solid fa-clipboard-check"></i> Daily Check-In</a></li>
+
+                <li><a href="journal.html"><i class="fa-solid fa-book-open"></i> Journal</a></li>
+
+                <!-- AI Assistant Connected Link -->
+
+                <li><a href="ai-chat.html"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+
+                <li><a href="reports.html"><i class="fa-solid fa-chart-simple"></i> Analytics & Reports</a></li>
+
+                <li><a href="tips.html"><i class="fa-solid fa-heart-pulse"></i> Wellness Tips</a></li>
+
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+
+            </ul>
+
+
+
+            <div class="sidebar-footer">
+
+                <div class="user-profile-box">
+
+                    <div class="user-avatar" id="user-initial">H</div>
+
+                    <div class="user-info">
+
+                        <p id="user-email">Loading...</p>
+
+                        <a href="profile.html" class="view-profile-link">View Profile</a>
+
+                    </div>
+
+                </div>
+
+                <button id="logout-btn" class="logout-btn">
+
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- Main Content Area -->
+
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div class="header-text">
+
+                    <h1>Welcome back, h! 👋</h1>
+
+                    <p>Let's continue your journey to a better you.</p>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <a href="checkin.html" class="primary-btn"><i class="fa-solid fa-plus"></i> New Check-In</a>
+
+                    <div class="notification-icon" id="notification-btn" style="cursor:pointer; position:relative;">
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        <span class="badge" id="notif-badge">2</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- Top Summary Cards (4 Columns) -->
+
+            <section class="overview-cards">
+
+                <div class="card">
+
+                    <div class="card-icon mood-icon"><i class="fa-solid fa-face-smile"></i></div>
+
+                    <div class="card-info">
+
+                        <h3>Today's Mood</h3>
+
+                        <p id="display-mood">No data yet</p>
+
+                        <a href="checkin.html" class="card-subtext"><i class="fa-solid fa-plus"></i> Add your mood</a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="card">
+
+                    <div class="card-icon stress-icon"><i class="fa-solid fa-temperature-half"></i></div>
+
+                    <div class="card-info">
+
+                        <h3>Stress Level</h3>
+
+                        <p id="display-stress">No data yet</p>
+
+                        <a href="checkin.html" class="card-subtext"><i class="fa-solid fa-plus"></i> Add your stress</a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="card">
+
+                    <div class="card-icon sleep-icon"><i class="fa-solid fa-bed"></i></div>
+
+                    <div class="card-info">
+
+                        <h3>Sleep Hours</h3>
+
+                        <p id="display-sleep">No data yet</p>
+
+                        <a href="checkin.html" class="card-subtext"><i class="fa-solid fa-plus"></i> Add your sleep</a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="card">
+
+                    <div class="card-icon score-icon"><i class="fa-solid fa-star"></i></div>
+
+                    <div class="card-info">
+
+                        <h3>Wellness Score</h3>
+
+                        <p id="display-score">--</p>
+
+                        <a href="checkin.html" class="card-subtext"><i class="fa-solid fa-circle-check"></i> Complete check-in</a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Middle Row: Check-In Status & Wellness Tip -->
+
+            <section class="middle-grid">
+
+                <div class="status-card">
+
+                    <div class="status-header">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <h3>Daily Check-In Status</h3>
+
+                    </div>
+
+                    <div class="status-body">
+
+                        <p class="status-title">No check-in today</p>
+
+                        <p class="status-desc">Start your daily check-in to track your wellness.</p>
+
+                        <a href="checkin.html" class="blue-btn">Start Check-In</a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="tip-card-wrapper">
+
+                    <h2>Daily Wellness Tip</h2>
+
+                    <div class="tip-card" id="daily-tip-card">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <p id="daily-tip-text">Take 5 minutes today to practice deep breathing. Inhale for 4 seconds, hold for 4 seconds, and exhale for 6 seconds. It helps reduce immediate stress!</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Analytics & Weekly Overview Section -->
+
+            <section class="analytics-grid">
+
+                <div class="chart-container-box">
+
+                    <div class="section-title">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <h3>Mood Trend (Last 7 Days)</h3>
+
+                    </div>
+
+                    <div class="empty-chart-area">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <p>No mood data yet</p>
+
+                        <span>Start checking in daily to see your mood trend.</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="weekly-overview-box">
+
+                    <div class="section-title space-between">
+
+                        <div class="title-left">
+
+                            <i class="fa-solid fa-calendar-week"></i>
+
+                            <h3>Weekly Overview</h3>
+
+                        </div>
+
+                        <a href="reports.html" class="view-all-link">View Full Report <i class="fa-solid fa-arrow-right"></i></a>
+
+                    </div>
+
+                    <div class="mini-metrics-grid">
+
+                        <div class="mini-card">
+
+                            <i class="fa-solid fa-face-smile" style="color: #d97706;"></i>
+
+                            <div>
+
+                                <h4>Avg Mood</h4>
+
+                                <p>No data</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mini-card">
+
+                            <i class="fa-solid fa-temperature-half" style="color: #ef4444;"></i>
+
+                            <div>
+
+                                <h4>Avg Stress</h4>
+
+                                <p>No data</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mini-card">
+
+                            <i class="fa-solid fa-bed" style="color: #4f46e5;"></i>
+
+                            <div>
+
+                                <h4>Avg Sleep</h4>
+
+                                <p>No data</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mini-card">
+
+                            <i class="fa-solid fa-clipboard-check" style="color: #2563eb;"></i>
+
+                            <div>
+
+                                <h4>Check-ins</h4>
+
+                                <p>0/7</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Bottom Row: Recent Journal & Quick Actions -->
+
+            <section class="bottom-grid">
+
+                <div class="journal-box">
+
+                    <div class="section-title">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <h3>Recent Journal Entries</h3>
+
+                    </div>
+
+                    <div class="empty-journal-area">
+
+                        <p class="j-title">No journal entries yet</p>
+
+                        <p class="j-desc">Start writing your thoughts and feelings.</p>
+
+                        <a href="journal.html" class="outline-btn"><i class="fa-solid fa-pen"></i> Write Journal</a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="quick-actions-box">
+
+                    <div class="section-title">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <h3>Quick Actions</h3>
+
+                    </div>
+
+                    <div class="action-buttons-grid">
+
+                        <a href="checkin.html" class="action-btn checkin-action">
+
+                            <i class="fa-solid fa-clipboard-check"></i>
+
+                            <span>Daily Check-In</span>
+
+                        </a>
+
+                        <!-- AI Assistant Quick Action Button -->
+
+                        <a href="ai-chat.html" class="action-btn ai-action" style="background: #e0f2f1; color: #00897b;">
+
+                            <i class="fa-solid fa-robot"></i>
+
+                            <span>AI Assistant</span>
+
+                        </a>
+
+                        <a href="reports.html" class="action-btn report-action">
+
+                            <i class="fa-solid fa-chart-simple"></i>
+
+                            <span>View Reports</span>
+
+                        </a>
+
+                        <a href="journal.html" class="action-btn journal-action">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            <span>Write Journal</span>
+
+                        </a>
+
+                        <a href="profile.html" class="action-btn profile-action">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <span>Update Profile</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- Footer Copyright -->
+
+    <footer class="dashboard-footer-copy">
+
+        <p>© 2026 MindPulse. All rights reserved.</p>
+
+    </footer>
+
+
+
+    <!-- Firebase & Dashboard Logic -->
+
+    <script type="module" src="js/dashboard.js"></script>
+
+</body>
+
+</html>
+
+ata user dashbroad ar html 
+

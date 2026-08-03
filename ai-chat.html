@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - MindPulse</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="css/ai-chat.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar Navigation -->
+        <aside class="chat-sidebar">
+            <div class="sidebar-top">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+                <div class="chat-history-list" id="chat-history-list">
+                    <!-- Dynamic chat history items will appear here -->
+                    <div class="history-item active">Today's Wellness Session</div>
+                </div>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <a href="dashboard.html" class="back-dashboard-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="ai-profile">
+                    <div class="ai-avatar">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <h2>MindPulse AI</h2>
+                        <span class="status-indicator">● Always here to support</span>
+                    </div>
+                </div>
+                <button id="theme-toggle-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </header>
+
+            <!-- Chat Messages Display Area -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I am your MindPulse AI companion. How are you feeling today? Feel free to share your thoughts or ask for wellness tips.</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator (Hidden by default) -->
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <div class="message-avatar">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="typing-bubble">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="Type your message..." rows="1"></textarea>
+                    <button id="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="disclaimer-text">MindPulse AI provides wellness guidance, not medical diagnosis or professional therapy.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript Link -->
+    <script type="module" src="js/ai-chat.js"></script>
+</body>
+</html>
